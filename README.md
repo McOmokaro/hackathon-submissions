@@ -9,7 +9,7 @@
 | What | Direct link |
 |---|---|
 | ✏️ **Create the post** | **https://dev.to/new** |
-| 📄 Post body to paste | [`FINAL-SENTRY-POST.md`](https://raw.githubusercontent.com/McOmokaro/hackathon-submissions/main/FINAL-SENTRY-POST.md) |
+| 📄 Post body to paste | [`sentry-post.md`](https://raw.githubusercontent.com/McOmokaro/hackathon-submissions/main/sentry-post.md) *(or [view on GitHub](https://github.com/McOmokaro/hackathon-submissions/blob/main/FINAL-SENTRY-POST.md))* |
 | 🏆 Challenge page | https://dev.to/challenges/sentry-2026-12-02 |
 | 📸 **Screenshots come from here** | **https://polymorph-technologies-l.sentry.io/projects/sentry-mini/** |
 | ▶️ Full video (88s) | https://github.com/McOmokaro/mini-swe-agent-fixed/blob/main/docs/demo-walkthrough.mp4 |
@@ -32,7 +32,7 @@
 | What | Direct link |
 |---|---|
 | ✏️ **Create the post** | **https://dev.to/new** |
-| 📄 Post body to paste | [`FINAL-PRESAGE-POST.md`](https://raw.githubusercontent.com/McOmokaro/hackathon-submissions/main/FINAL-PRESAGE-POST.md) |
+| 📄 Post body to paste | [`presage-post.md`](https://raw.githubusercontent.com/McOmokaro/hackathon-submissions/main/presage-post.md) *(or [view on GitHub](https://github.com/McOmokaro/hackathon-submissions/blob/main/FINAL-PRESAGE-POST.md))* |
 | 🏆 **Challenge page (round two)** | **https://dev.to/challenges/presage-2026-12-09** |
 | ▶️ Demo video (repo plays GIF inline) | https://github.com/McOmokaro/stature |
 | 💻 Repo | https://github.com/McOmokaro/stature |
