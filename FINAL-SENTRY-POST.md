@@ -13,7 +13,7 @@ cover: (optional) ss1 — the crash span vs fixed run
 - I traced [`mini-swe-agent`](https://github.com/SWE-agent/mini-swe-agent) — "the 100-line AI agent" from the SWE-agent team (Princeton/Stanford, MIT) — **unmodified, from the outside**, across a 5-lane matrix and two deep dives.
 - Sentry showed me where every millisecond and every token went: **99.6% of the agent's life is spent thinking, 0.4% doing** — 35.1 seconds of model time vs 148 milliseconds of commands on the deep run.
 - The traces exposed **two defects that kill real runs** on models outside LiteLLM's registry — including the crash of **every run at step one**.
-- So I fixed them **inside the harness** — not by replacing it — and published the fork with tests: **[github.com/McOmokaro/mini-swe-agent-fixed](https://github.com/McOmokaro/mini-swe-agent-fixed)**
+- So I fixed them **inside the harness** — not by replacing it — and published the fork with tests: **[github.com/McOmokaro/mini-swe-agent-traced](https://github.com/McOmokaro/mini-swe-agent-traced)**
 - Before/after states are both in Sentry. The tracer is unchanged between them.
 
 ---
@@ -38,17 +38,17 @@ Rules I set myself: the harness is traced **unmodified** (the tracer observes fr
 ## Demo
 
 **▶ Watch the walkthrough (88 seconds, recorded from real runs):**
-[**docs/demo-walkthrough.mp4**](https://github.com/McOmokaro/mini-swe-agent-fixed/blob/main/docs/demo-walkthrough.mp4) — the crash on the pristine harness, the fixed fork completing *the same path*, live spans leaving for Sentry, and the evidence board. It shows the before/after crash scene, the `deep_v2` 13-step story, and the fork — everything below is reproducible from the linked repos.
+[**docs/demo-walkthrough.mp4**](https://github.com/McOmokaro/mini-swe-agent-traced/blob/main/docs/demo-walkthrough.mp4) — the crash on the pristine harness, the fixed fork completing *the same path*, live spans leaving for Sentry, and the evidence board. It shows the before/after crash scene, the `deep_v2` 13-step story, and the fork — everything below is reproducible from the linked repos.
 
 *(Prefer to run it? The working link: clone the fixed harness and point it at any model — it will warn, not die. See **Code** below.)*
 
 ## Code
 
-- **The fixes (try it):** [`github.com/McOmokaro/mini-swe-agent-fixed`](https://github.com/McOmokaro/mini-swe-agent-fixed) — MIT fork of the upstream (attribution kept, fork notice included), **5 files, +163/−21**, tests **10/10**, **CI green: pytest 674 passed / 0 failed** (the two inherited CI workflows were also repaired in the fork).
+- **The fixes (try it):** [`github.com/McOmokaro/mini-swe-agent-traced`](https://github.com/McOmokaro/mini-swe-agent-traced) — MIT fork of the upstream (attribution kept, fork notice included), **5 files, +163/−21**, tests **10/10**, **CI green: pytest 674 passed / 0 failed** (the two inherited CI workflows were also repaired in the fork).
 - **The tracing rig:** the external tracer + matrix runner + deep-dive lanes + every span-level audit file (`runs/*.jsonl`), so each number in this post can be checked against its raw record.
 
 ```bash
-git clone https://github.com/McOmokaro/mini-swe-agent-fixed
+git clone https://github.com/McOmokaro/mini-swe-agent-traced
 cd mini-swe-agent-fixed
 PYTHONPATH=src python -m minisweagent.run.hello_world --task "Create hello.txt and verify it"
 ```
@@ -176,6 +176,6 @@ sentry agent-conversation list <org>/<project> --period 1h
 
 **What's next:** move the two fixes **upstream** as a PR (both are backward-compatible — `context_window=` still wins; strict cost mode still available), add reasoning-token share per step, and point the fixed harness at a genuine GitHub issue.
 
-**Links:** [Fork (try it)](https://github.com/McOmokaro/mini-swe-agent-fixed) · [Upstream](https://github.com/SWE-agent/mini-swe-agent) · Screenshots live in this post; traces are in my Sentry project (Agent Tracing is on the free plan — worth enabling for any agent you run).
+**Links:** [Fork (try it)](https://github.com/McOmokaro/mini-swe-agent-traced) · [Upstream](https://github.com/SWE-agent/mini-swe-agent) · Screenshots live in this post; traces are in my Sentry project (Agent Tracing is on the free plan — worth enabling for any agent you run).
 
 *If you take one thing: **trace the smallest version of the thing you're scared of.** The 100-line agent still crashed — and the trace is the only reason I know exactly why, where, and how long it took to fail.*

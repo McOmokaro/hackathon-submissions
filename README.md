@@ -12,8 +12,8 @@
 | 📄 Post body to paste | [`sentry-post.md`](https://raw.githubusercontent.com/McOmokaro/hackathon-submissions/main/sentry-post.md) *(or [view on GitHub](https://github.com/McOmokaro/hackathon-submissions/blob/main/FINAL-SENTRY-POST.md))* |
 | 🏆 Challenge page | https://dev.to/challenges/sentry-2026-12-02 |
 | 📸 **Screenshots come from here** | **https://polymorph-technologies-l.sentry.io/projects/sentry-mini/** |
-| ▶️ Full video (88s) | https://github.com/McOmokaro/mini-swe-agent-fixed/blob/main/docs/demo-walkthrough.mp4 |
-| 💻 Repo (plays GIFs inline) | https://github.com/McOmokaro/mini-swe-agent-fixed |
+| ▶️ Full video (88s) | https://github.com/McOmokaro/mini-swe-agent-traced/blob/main/docs/demo-walkthrough.mp4 |
+| 💻 Repo (plays GIFs inline) | https://github.com/McOmokaro/mini-swe-agent-traced |
 
 **Steps:**
 1. Open **https://dev.to/new**
