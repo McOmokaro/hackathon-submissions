@@ -12,6 +12,12 @@ NOTE: add the tagged challenge line + keep #presagechallenge in the intro (done 
 
 **▶ Watch the demo (keyless simulator walkthrough — 1 min):** [assets/demo.mp4](https://github.com/McOmokaro/stature/blob/main/assets/demo.mp4)
 
+![stature demo — consent, capture, BodyCard](https://raw.githubusercontent.com/McOmokaro/hackathon-submissions/main/gif-stature.gif)
+
+![the consent gate — nothing starts before it](https://raw.githubusercontent.com/McOmokaro/hackathon-submissions/main/stature-consent.png)
+
+![front shot captured — pose detected, landmarks live](https://raw.githubusercontent.com/McOmokaro/hackathon-submissions/main/stature-detected.png)
+
 ## What it is
 
 **Stature** is a desktop app that turns your webcam into a *vitals mirror*. You sit down, consent, calibrate, and a few seconds later you're holding a **BodyCard** — your live readings (pulse, breathing) with your body's own image, cards you can keep or share. One primary action, one satisfying result.
@@ -54,6 +60,14 @@ This part is not a footnote; it's the design:
 - **Key hygiene.** The API key lives only in a local `.env` file — never in the repository, never in the app bundle.
 - **Your stop button.** You can end capture at any time; no footage is retained by the app.
 - **Not a medical device.** Stature is a wellness/self-reflection tool. It **does not diagnose, treat, or monitor any health condition**, and it makes no medical claims. It also refuses to guess: weight, for instance, is only ever *entered*, never estimated. The readings are signals to notice, not results to trust medically.
+
+## The journey (why this shape)
+
+Most vitals demos start with a graph. I started with the **consent screen** — literally: the first commit drew that screen and nothing worked behind it. Everything else grew around the promise that screen makes.
+
+- **The simulator came before the live path.** A keyless, deterministic walkthrough meant every screen, every transition and every edge case could be built and tested before a single real reading was ever taken. When the SDK went in, it slotted into a machine that already worked — that's why the live and simulated paths share one flow.
+- **Ranges beat precision.** Early builds wanted single exact numbers. The honesty gate won: every measurement is a range with a confidence chip, and the app refuses to display precision it can't defend.
+- **One action, one payoff.** Share the card. No dashboards, no settings maze — the whole product funnels into a moment you'd actually want to show someone.
 
 ## Try it
 

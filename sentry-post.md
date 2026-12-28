@@ -2,7 +2,7 @@
 PUBLISHING METADATA (DEV editor — not post body):
 title: I traced the smallest AI agent with Sentry. It crashed at step one. So I fixed it.
 tags: devchallenge, sentrychallenge, ai, observability
-cover: (optional) ss1 — the crash span vs fixed run
+cover: upload `cover-title.png` (in github.com/McOmokaro/hackathon-submissions) into the DEV cover slot — drag it in
 -->
 
 # I traced the smallest AI agent with Sentry. It crashed at step one. So I fixed it.
@@ -41,6 +41,10 @@ Rules I set myself: the harness is traced **unmodified** (the tracer observes fr
 [**docs/demo-walkthrough.mp4**](https://github.com/McOmokaro/mini-swe-agent-traced/blob/main/docs/demo-walkthrough.mp4) — the crash on the pristine harness, the fixed fork completing *the same path*, live spans leaving for Sentry, and the evidence board. It shows the before/after crash scene, the `deep_v2` 13-step story, and the fork — everything below is reproducible from the linked repos.
 
 *(Prefer to run it? The working link: clone the fixed harness and point it at any model — it will warn, not die. See **Code** below.)*
+
+![the fixed harness completing the path that used to crash — both fix warnings visible on screen](https://raw.githubusercontent.com/McOmokaro/hackathon-submissions/main/gif-fix-run.gif)
+
+![a live instrumented run — Tracer LIVE, spans sent to Sentry, run totals on screen](https://raw.githubusercontent.com/McOmokaro/hackathon-submissions/main/gif-live-traces.gif)
 
 ## Code
 
@@ -112,6 +116,8 @@ Two defects that kill real runs — with the symptom visible *in the traces*:
 - **Every run crashed at step one** on any model outside LiteLLM's registry: the first `chat` span failed in **4–16 milliseconds** with `ValueError: Please set model.context_window`, and the root `invoke_agent` closed as `internal_error`. The model was fine; the harness died before making a single API call.
 - **Finished runs died at the cost step**: a completed API call followed by `RuntimeError: Error calculating cost for model …`. Free-tier models crashed too — a computed cost of 0.0 was treated as an error.
 
+![the crash, as captured in the film — the pristine harness dying at step one](https://raw.githubusercontent.com/McOmokaro/hackathon-submissions/main/frame-crash.png)
+
 Plus two measured rather than experienced: the **1.27M-token runaway** (H4 — a loop, made visible step by step) and a **dead model string** (`glm-5.3`, end-of-lifed on its endpoint with HTTP 410 — caught by probing before the run).
 
 ### 3. How it was fixed
@@ -129,7 +135,13 @@ conversation fixed_v1 → 13 spans {chat 4, execute_tool 4, step 4, invoke_agent
 5045/305 tokens · exit_status: Submitted
 ```
 
+![the fixed fork completing the same unregistered-model path — live, in the film](https://raw.githubusercontent.com/McOmokaro/hackathon-submissions/main/frame-fixed-run.png)
+
 ## Traces and Screenshots
+
+![the evidence board — every number in this post, read from the raw trace exports](https://raw.githubusercontent.com/McOmokaro/hackathon-submissions/main/frame-evidence.png)
+
+![a live instrumented run — spans leaving for Sentry, run totals on screen](https://raw.githubusercontent.com/McOmokaro/hackathon-submissions/main/frame-traced-live.png)
 
 All screenshots below are from the live Sentry project (Agent Tracing, conversation view):
 
